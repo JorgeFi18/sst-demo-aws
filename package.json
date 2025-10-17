@@ -3,19 +3,36 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start"
+    "dev": "next dev --turbopack",
+    "start": "next start",
+    "sst:dev": "sst dev --verbose",
+    "sst:deploy": "sst deploy --verbose",
+    "sst:remove": "sst remove",
+    "sst:unlock": "sst unlock",
+    "environment": "sh ./envVars.sh"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.621.0",
+    "@aws-sdk/client-s3": "^3.908.0",
+    "@aws-sdk/client-sesv2": "^3.908.0",
+    "@aws-sdk/lib-dynamodb": "^3.621.0",
+    "@aws-sdk/s3-presigned-post": "^3.908.0",
+    "@openauthjs/openauth": "^0.4.3",
+    "geist": "^1.5.1",
+    "hono": "^4.9.12",
+    "next": "15.5.5",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.5"
+    "sst": "3.17.19",
+    "uuid": "^13.0.0",
+    "valibot": "^1.1.0"
   },
   "devDependencies": {
-    "typescript": "^5",
     "@types/node": "^20",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5"
   }
 }

@@ -1,167 +1,210 @@
-.page {
-  --gray-rgb: 0, 0, 0;
-  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
-  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-
-  display: grid;
-  grid-template-rows: 20px 1fr 20px;
-  align-items: center;
-  justify-items: center;
-  min-height: 100svh;
-  padding: 80px;
-  gap: 64px;
-  font-family: var(--font-geist-sans);
-}
-
-@media (prefers-color-scheme: dark) {
-  .page {
-    --gray-rgb: 255, 255, 255;
-    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
-    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-  }
-}
-
+/* Main container */
 .main {
+  padding: 2rem 1.5rem;
+  font-family: inherit;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  grid-row-start: 2;
+  gap: 3rem;
+  max-width: 800px;
+  margin: 2rem auto;
 }
 
-.main ol {
-  font-family: var(--font-geist-mono);
-  padding-left: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 24px;
-  letter-spacing: -0.01em;
-  list-style-position: inside;
+/* Form container */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--gray-medium);
+  border-radius: 0.5rem;
+  background-color: var(--gray-light);
 }
 
-.main li:not(:last-of-type) {
-  margin-bottom: 8px;
-}
-
-.main code {
-  font-family: inherit;
-  background: var(--gray-alpha-100);
-  padding: 2px 4px;
-  border-radius: 4px;
+.form h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
-.ctas {
-  display: flex;
-  gap: 16px;
+.form input {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-medium);
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: box-shadow 0.15s ease-in-out;
 }
 
-.ctas a {
-  appearance: none;
-  border-radius: 128px;
-  height: 48px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+.form input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.formActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.form button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.375rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 0.95rem;
   font-weight: 500;
+  transition: background-color 0.15s ease-in-out;
 }
 
-a.primary {
-  background: var(--foreground);
+.form button[type="submit"] {
+  background-color: var(--accent-color);
   color: var(--background);
-  gap: 8px;
 }
 
-a.secondary {
-  border-color: var(--gray-alpha-200);
-  min-width: 158px;
+.form button[type="submit"]:hover {
+  background-color: var(--accent-color-hover);
 }
 
-.footer {
-  grid-row-start: 3;
+.form button[type="button"] {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--gray-medium);
+}
+
+.form button[type="button"]:hover {
+  background-color: #2a2a2a; /* Slightly lighter dark gray */
+}
+
+.adminHeader {
   display: flex;
-  gap: 24px;
-}
-
-.footer a {
-  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  margin-top: 1rem;
+  padding: 1rem;
 }
 
-.footer img {
-  flex-shrink: 0;
+.logoutButton {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gray-medium);
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease-in-out;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+.logoutButton:hover {
+  background-color: var(--gray-light);
+}
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+/* Products List Table */
+.productsGrid {
+  border: 1px solid var(--gray-medium);
+  border-radius: 0.5rem;
+  overflow: hidden; /* Ensures the border-radius clips the table */
+}
 
-  .footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.productsGrid h2 {
+    margin: 1.5rem 1.5rem 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.productsGrid table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.productsGrid th,
+.productsGrid td {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  border-top: 1px solid var(--gray-medium);
+}
+
+.productsGrid th {
+  background-color: var(--gray-light);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #a0a0a0; /* Lighter gray for dark bg */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: none;
+}
+
+.productsGrid tr:first-child th:first-child { border-top-left-radius: 0.5rem; }
+.productsGrid tr:first-child th:last-child { border-top-right-radius: 0.5rem; }
+
+.productsGrid td {
+  vertical-align: middle;
+}
+
+.productsGrid img {
+  border-radius: 0.25rem;
+  object-fit: cover;
+  height: 40px;
+  width: 40px;
+}
+
+.productsGrid .actionsCell {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.productsGrid .actionsCell button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--gray-medium);
+  border-radius: 0.375rem;
+  background-color: var(--gray-light);
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.productsGrid .actionsCell button:hover {
+  background-color: #2a2a2a;
+}
+
+/* Home Page Styles */
+.homeMain {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.homeTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* Responsive grid for smaller screens */
+@media (max-width: 1024px) {
+  .productGrid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .page {
-    padding: 32px;
-    padding-bottom: 80px;
-  }
-
-  .main {
-    align-items: center;
-  }
-
-  .main ol {
-    text-align: center;
-  }
-
-  .ctas {
-    flex-direction: column;
-  }
-
-  .ctas a {
-    font-size: 14px;
-    height: 40px;
-    padding: 0 16px;
-  }
-
-  a.secondary {
-    min-width: auto;
-  }
-
-  .footer {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+@media (max-width: 768px) {
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 480px) {
+  .productGrid {
+    grid-template-columns: 1fr;
   }
 }
